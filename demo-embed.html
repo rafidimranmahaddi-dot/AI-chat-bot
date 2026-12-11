@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northwind Roasters — Sample Site with Embedded BeaconBot</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #fafaf9;
+      --accent: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .demo-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+    }
+    .demo-banner a {
+      color: #38bdf8;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .wrap {
+      width: min(980px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+    header {
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .store-brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+    .store-nav {
+      display: flex;
+      gap: 1.25rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+      max-width: 640px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+    h1 {
+      margin: 0 0 0.9rem;
+      font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+      line-height: 1.15;
+    }
+    .hero p {
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.72rem 1.25rem;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      padding-bottom: 4rem;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .price {
+      margin-top: 0.75rem;
+      font-weight: 800;
+      color: #065f46;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span>Sample Customer Website — running <code>widget.js</code> in E-Commerce mode</span>
+    <a href="index.html">&larr; Back to BeaconBot</a>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="store-brand">Northwind Roasters</div>
+      <nav class="store-nav" aria-label="Sample store navigation">
+        <span>Beans</span>
+        <span>Subscriptions</span>
+        <span>Wholesale</span>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="tag">Embedded Chatbot Demo</span>
+      <h1>Freshly roasted coffee, delivered to your doorstep</h1>
+      <p>
+        This sample storefront embeds BeaconBot using a single
+        <code>&lt;script src="widget.js"&gt;</code> tag with a green theme and e-commerce
+        concierge persona. Click the chat button in the bottom-right corner to test it.
+      </p>
+      <button
+        type="button"
+        class="btn"
+        onclick="window.BeaconBot && window.BeaconBot.ask('Recommend a plan for my store')"
+      >
+        Open Store Chatbot
+      </button>
+    </section>
+
+    <section class="cards" aria-label="Sample products">
+      <article class="card">
+        <h3>Cascade Single Origin</h3>
+        <p>Notes of dark chocolate, toasted almond, and sweet cherry.</p>
+        <div class="price">$18 / 12oz</div>
+      </article>
+      <article class="card">
+        <h3>Morning Harbor Blend</h3>
+        <p>Balanced medium roast crafted for espresso and pour-over.</p>
+        <div class="price">$16 / 12oz</div>
+      </article>
+      <article class="card">
+        <h3>Wholesale Office Box</h3>
+        <p>5 lb bags roasted every Tuesday for teams and cafes.</p>
+        <div class="price">$68 / 5lb</div>
+      </article>
+    </section>
+  </div>
+
+  <script
+    src="widget.js"
+    data-bot-name="Northwind Concierge"
+    data-company="Northwind Roasters"
+    data-accent="#10b981"
+    data-position="right"
+    data-persona="ecommerce"
+    data-greeting="Welcome to Northwind Roasters! Need help picking a roast or setting up a subscription?"
+  ></script>
+</body>
+</html>

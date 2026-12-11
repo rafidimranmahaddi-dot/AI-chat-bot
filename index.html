@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeaconBot — Embeddable AI Chatbots for Any Website</title>
+  <meta
+    name="description"
+    content="Add a fast, customizable AI chatbot to your website in 60 seconds. Train it on your docs, capture leads, and answer customer questions 24/7."
+  />
+  <meta property="og:title" content="BeaconBot — AI Chatbots for Websites" />
+  <meta
+    property="og:description"
+    content="Sell more and support customers 24/7 with a single-line embeddable chatbot widget."
+  />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M19 24a5 5 0 0 1 5-5h16a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H29l-8 6v-6h-2a5 5 0 0 1-5-5V24z' fill='white'/%3E%3Ccircle cx='26' cy='30' r='2.5' fill='%234f46e5'/%3E%3Ccircle cx='32' cy='30' r='2.5' fill='%234f46e5'/%3E%3Ccircle cx='38' cy='30' r='2.5' fill='%234f46e5'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="BeaconBot Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H9.5L5 20.5V17H7a3 3 0 0 1-3-3V7z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        <span class="brand-name">BeaconBot</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="#studio">Live Studio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="demo-embed.html">Sample Site</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" data-open-bot="How does BeaconBot work?">
+          Ask Our Bot
+        </button>
+        <button type="button" class="btn btn-primary" data-open-trial="Growth">
+          Start Free Trial
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#features">Features</a>
+      <a href="#studio">Live Studio</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="demo-embed.html">Sample Site</a>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn btn-ghost" data-open-bot="How does BeaconBot work?">
+          Ask Our Bot
+        </button>
+        <button type="button" class="btn btn-primary" data-open-trial="Growth">
+          Start Free Trial
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span>One line of code &middot; Zero backend required</span>
+          </div>
+          <h1>
+            Turn every website visitor into a customer with your own
+            <span class="text-gradient">AI chat-bot</span>
+          </h1>
+          <p class="hero-subtitle">
+            BeaconBot builds fast, on-brand chatbots for SaaS, e-commerce, and agencies.
+            Drop one script tag onto any site—WordPress, Shopify, React, or plain HTML—and
+            start answering questions and capturing leads 24/7.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#studio" class="btn btn-primary btn-lg">Build Your Widget</a>
+            <button
+              type="button"
+              class="btn btn-outline btn-lg"
+              data-open-bot="Give me a quick tour of BeaconBot"
+            >
+              <span class="live-indicator" aria-hidden="true"></span>
+              Chat with our live bot
+            </button>
+          </div>
+
+          <div class="hero-proof">
+            <div class="proof-item">
+              <strong>60 sec</strong>
+              <span>Install time</span>
+            </div>
+            <div class="proof-divider" aria-hidden="true"></div>
+            <div class="proof-item">
+              <strong>&lt; 7 KB</strong>
+              <span>Gzipped widget</span>
+            </div>
+            <div class="proof-divider" aria-hidden="true"></div>
+            <div class="proof-item">
+              <strong>3.4&times;</strong>
+              <span>More qualified leads</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Mockup -->
+        <div class="hero-visual">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="browser-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="browser-url">your-website.com</div>
+            </div>
+            <div class="browser-body">
+              <div class="mock-site-header">
+                <div class="mock-logo"></div>
+                <div class="mock-nav">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="mock-hero-card">
+                <div class="mock-line w-60"></div>
+                <div class="mock-line w-85"></div>
+                <div class="mock-line w-45"></div>
+                <div class="mock-code-chip">
+                  <code>&lt;script src="https://cdn.beaconbot.io/widget.js"&gt;&lt;/script&gt;</code>
+                </div>
+              </div>
+
+              <!-- Embedded Chat Preview Card -->
+              <div class="hero-chat-preview" aria-label="Interactive chatbot preview">
+                <div class="preview-chat-head">
+                  <div class="preview-avatar">B</div>
+                  <div>
+                    <div class="preview-title">BeaconBot Assistant</div>
+                    <div class="preview-status">Online &middot; Replies instantly</div>
+                  </div>
+                </div>
+                <div class="preview-messages">
+                  <div class="preview-msg bot">
+                    Hi! Want to see how a custom chatbot looks on your site?
+                  </div>
+                  <div class="preview-msg user">
+                    Yes! Can it match our brand colors and capture emails?
+                  </div>
+                  <div class="preview-msg bot">
+                    100%! Customize the colors below in the Live Studio, or click the
+                    floating chat bubble in the bottom-right corner to test me live.
+                  </div>
+                </div>
+                <div class="preview-actions">
+                  <button
+                    type="button"
+                    class="chip-btn"
+                    data-open-bot="How much does BeaconBot cost?"
+                  >
+                    Ask about pricing
+                  </button>
+                  <button
+                    type="button"
+                    class="chip-btn"
+                    data-open-bot="How do I install it on my website?"
+                  >
+                    See install steps
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted Platforms Bar -->
+    <section class="platforms-bar" aria-label="Supported platforms">
+      <div class="container">
+        <p class="platforms-label">Works seamlessly on every website stack</p>
+        <div class="platforms-grid">
+          <span>HTML &amp; GitHub Pages</span>
+          <span>Shopify</span>
+          <span>WordPress</span>
+          <span>Webflow</span>
+          <span>React &amp; Next.js</span>
+          <span>Wix &amp; Squarespace</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Built for Conversion</span>
+          <h2>Everything you need to launch a site chatbot today</h2>
+          <p>
+            No complex flowcharts or bloated SDKs. Configure your assistant, paste one line
+            of HTML, and let it handle support and sales.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">01</div>
+            <h3>1-Line Universal Embed</h3>
+            <p>
+              Drop a lightweight script into any webpage. Our widget renders in isolated
+              styles so it never clashes with your site’s CSS.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Instant Knowledge Sync</h3>
+            <p>
+              Feed your product pages, pricing table, FAQs, or custom docs so your bot gives
+              accurate, grounded answers around the clock.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Smart Lead Capture</h3>
+            <p>
+              Qualify visitors naturally inside the conversation and collect names, emails,
+              and project details before routing to your inbox or CRM.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">04</div>
+            <h3>Full Brand Control</h3>
+            <p>
+              Match your exact palette, bot name, welcome greeting, quick-reply chips, and
+              screen position—even update live without redeploying.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">05</div>
+            <h3>Multi-Site Agency Ready</h3>
+            <p>
+              Manage separate bots for client stores, SaaS docs, and marketing sites from
+              one dashboard with per-domain configurations.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">06</div>
+            <h3>Human Handoff &amp; Transcripts</h3>
+            <p>
+              Escalate complex requests directly to your support email or Slack with full
+              conversation context attached.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">3 Simple Steps</span>
+          <h2>From zero to live chatbot in under a minute</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">Step 1</span>
+            <h3>Customize your widget</h3>
+            <p>
+              Set your bot’s name, brand accent color, welcome greeting, and tone in the
+              Live Studio below.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Step 2</span>
+            <h3>Copy your embed tag</h3>
+            <p>
+              Grab your generated <code>&lt;script&gt;</code> snippet with your configuration
+              ready to go.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Step 3</span>
+            <h3>Paste before &lt;/body&gt;</h3>
+            <p>
+              Publish your site on GitHub Pages, Vercel, Shopify, or anywhere else—your
+              chatbot appears immediately.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Widget Studio (Interactive Configurator & Embed Generator) -->
+    <section class="section" id="studio">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Interactive Playground</span>
+          <h2>Customize &amp; test our chatbot live on this page</h2>
+          <p>
+            Changes you make here update the live floating chatbot in the corner of this
+            website and generate your copy-paste embed snippet.
+          </p>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Controls -->
+          <form class="studio-panel" id="studioForm">
+            <div class="form-group">
+              <label for="botNameInput">Chatbot Name</label>
+              <input
+                type="text"
+                id="botNameInput"
+                value="BeaconBot Assistant"
+                maxlength="32"
+                placeholder="e.g. Acme Support"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="botCompanyInput">Your Website / Business Name</label>
+              <input
+                type="text"
+                id="botCompanyInput"
+                value="BeaconBot"
+                maxlength="32"
+                placeholder="e.g. Acme Studio"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="botGreetingInput">Welcome Message</label>
+              <textarea
+                id="botGreetingInput"
+                rows="2"
+                maxlength="180"
+              >Hi there! I'm BeaconBot's live AI assistant. Ask me about pricing, installation, or features!</textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="botPersonaSelect">Bot Role</label>
+                <select id="botPersonaSelect">
+                  <option value="sales">Sales &amp; Lead Capture</option>
+                  <option value="support">Customer Support</option>
+                  <option value="ecommerce">E-Commerce Concierge</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="botPositionSelect">Corner Position</label>
+                <select id="botPositionSelect">
+                  <option value="right">Bottom Right</option>
+                  <option value="left">Bottom Left</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Brand Accent Color</label>
+              <div class="color-swatches" id="colorSwatches" role="radiogroup" aria-label="Brand Accent Color">
+                <button type="button" class="swatch is-active" data-color="#4f46e5" style="--swatch:#4f46e5" aria-label="Indigo"></button>
+                <button type="button" class="swatch" data-color="#0ea5e9" style="--swatch:#0ea5e9" aria-label="Sky Blue"></button>
+                <button type="button" class="swatch" data-color="#10b981" style="--swatch:#10b981" aria-label="Emerald"></button>
+                <button type="button" class="swatch" data-color="#f59e0b" style="--swatch:#f59e0b" aria-label="Amber"></button>
+                <button type="button" class="swatch" data-color="#e11d48" style="--swatch:#e11d48" aria-label="Rose"></button>
+                <button type="button" class="swatch" data-color="#0f172a" style="--swatch:#0f172a" aria-label="Slate"></button>
+              </div>
+            </div>
+
+            <div class="studio-buttons">
+              <button type="button" class="btn btn-primary" id="applyStudioBtn">
+                Apply &amp; Open Live Chat
+              </button>
+              <button type="button" class="btn btn-outline" id="resetStudioBtn">
+                Reset Defaults
+              </button>
+            </div>
+          </form>
+
+          <!-- Generated Snippet + Info -->
+          <div class="studio-output">
+            <div class="code-card">
+              <div class="code-card-header">
+                <span>Embed Snippet (HTML)</span>
+                <button type="button" class="copy-btn" id="copySnippetBtn">
+                  Copy Code
+                </button>
+              </div>
+              <pre><code id="embedCodeOutput"></code></pre>
+            </div>
+
+            <div class="studio-tip-card">
+              <h3>Try the live widget on a sample customer site</h3>
+              <p>
+                Want to see how <code>widget.js</code> behaves when embedded on a completely
+                separate website? Open our standalone demo store page.
+              </p>
+              <div class="studio-tip-actions">
+                <a href="demo-embed.html" class="btn btn-outline">Open Sample Site Demo</a>
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  data-open-bot="Can you help me pick the right plan for my website?"
+                >
+                  Ask Bot to Recommend a Plan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section section-muted" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Simple Pricing</span>
+          <h2>Start free, scale as your traffic grows</h2>
+          <p>No hidden per-seat fees. Cancel or switch plans anytime.</p>
+
+          <div class="billing-toggle" role="group" aria-label="Billing Cycle">
+            <button type="button" class="toggle-opt is-active" data-billing="monthly">
+              Monthly
+            </button>
+            <button type="button" class="toggle-opt" data-billing="annual">
+              Annual <span class="save-badge">Save 20%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Starter -->
+          <article class="price-card">
+            <div class="price-head">
+              <h3>Starter</h3>
+              <p>For personal sites, portfolios, and early projects.</p>
+            </div>
+            <div class="price-amount">
+              <span class="currency">$</span>
+              <span class="num" data-monthly="19" data-annual="15">19</span>
+              <span class="period">/mo</span>
+            </div>
+            <ul class="price-features">
+              <li>1 website chatbot</li>
+              <li>2,000 messages / month</li>
+              <li>Custom colors &amp; greeting</li>
+              <li>Lead capture to email</li>
+              <li>GitHub Pages &amp; static site ready</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full" data-open-trial="Starter">
+              Get Started
+            </button>
+          </article>
+
+          <!-- Growth (Popular) -->
+          <article class="price-card is-featured">
+            <div class="popular-tag">Most Popular</div>
+            <div class="price-head">
+              <h3>Growth</h3>
+              <p>For SaaS teams, online stores, and growing businesses.</p>
+            </div>
+            <div class="price-amount">
+              <span class="currency">$</span>
+              <span class="num" data-monthly="49" data-annual="39">49</span>
+              <span class="period">/mo</span>
+            </div>
+            <ul class="price-features">
+              <li>5 website chatbots</li>
+              <li>25,000 messages / month</li>
+              <li>Remove BeaconBot branding</li>
+              <li>CRM &amp; Webhook lead routing</li>
+              <li>Custom knowledge base &amp; URL sync</li>
+              <li>Priority email &amp; chat support</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-full" data-open-trial="Growth">
+              Start 14-Day Free Trial
+            </button>
+          </article>
+
+          <!-- Agency -->
+          <article class="price-card">
+            <div class="price-head">
+              <h3>Agency</h3>
+              <p>For web studios and agencies deploying bots for clients.</p>
+            </div>
+            <div class="price-amount">
+              <span class="currency">$</span>
+              <span class="num" data-monthly="129" data-annual="103">129</span>
+              <span class="period">/mo</span>
+            </div>
+            <ul class="price-features">
+              <li>Unlimited client websites</li>
+              <li>150,000 messages / month</li>
+              <li>White-label client dashboard</li>
+              <li>Custom domain script hosting</li>
+              <li>Dedicated onboarding engineer</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full" data-open-trial="Agency">
+              Choose Agency
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Customer Stories</span>
+          <h2>Teams ship faster support with BeaconBot</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="quote-card">
+            <p>
+              “We pasted the script onto our Shopify storefront before lunch and captured
+              18 qualified wholesale leads the same week.”
+            </p>
+            <footer>
+              <strong>Maya Lin</strong>
+              <span>Founder, Northwind Roasters</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p>
+              “Our support inbox dropped by half because BeaconBot answers pricing,
+              shipping, and setup questions directly inside the page.”
+            </p>
+            <footer>
+              <strong>Daniel Okafor</strong>
+              <span>Head of Growth, StackPulse</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p>
+              “We build sites for local clinics and restaurants. Being able to drop one
+              clean widget file onto every client build saves hours.”
+            </p>
+            <footer>
+              <strong>Sofia Alvarez</strong>
+              <span>Director, Pixel &amp; Pine Agency</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-muted" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-header">
+          <span class="eyebrow">FAQ</span>
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I add BeaconBot to my website?</summary>
+            <p>
+              Copy the <code>&lt;script&gt;</code> tag from the Live Studio above and paste
+              it right before the closing <code>&lt;/body&gt;</code> tag of your HTML,
+              Shopify theme, WordPress footer, or React index file.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does this work on GitHub Pages or static websites?</summary>
+            <p>
+              Yes! BeaconBot is 100% static-host friendly. In fact, this very website
+              runs the exact <code>widget.js</code> script directly from static files
+              with zero backend dependencies.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I customize the bot’s name, color, and greeting?</summary>
+            <p>
+              Yes. Use the Live Studio section on this page to change the title, accent
+              color, position, role, and greeting in real time—and even test it on the live
+              widget right here.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens when the bot can’t answer a question?</summary>
+            <p>
+              BeaconBot automatically offers to collect the visitor’s email and message so
+              your team can follow up with the full conversation transcript.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-banner">
+      <div class="container cta-inner">
+        <div>
+          <h2>Ready to put an AI chatbot on your website?</h2>
+          <p>Start free in 60 seconds, or chat with our bot right now to see it in action.</p>
+        </div>
+        <div class="cta-actions">
+          <button type="button" class="btn btn-white btn-lg" data-open-trial="Growth">
+            Start Free Trial
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-light btn-lg"
+            data-open-bot="I want to get started with BeaconBot"
+          >
+            Chat With Bot
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H9.5L5 20.5V17H7a3 3 0 0 1-3-3V7z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">BeaconBot</span>
+        </div>
+        <p class="footer-note">
+          Embeddable AI chatbots for modern websites.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#studio">Live Studio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="demo-embed.html">Sample Site</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Start Trial / Checkout Modal -->
+  <div class="modal-backdrop" id="trialModal" hidden aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">
+        &times;
+      </button>
+      <span class="eyebrow">14-Day Free Trial</span>
+      <h2 id="modalTitle">Launch BeaconBot on your site</h2>
+      <p class="modal-sub" id="modalPlanSummary">
+        Selected plan: <strong>Growth</strong>
+      </p>
+
+      <form id="trialForm">
+        <div class="form-group">
+          <label for="trialName">Your Name</label>
+          <input type="text" id="trialName" required placeholder="Alex Rivera" />
+        </div>
+        <div class="form-group">
+          <label for="trialEmail">Work Email</label>
+          <input type="email" id="trialEmail" required placeholder="alex@company.com" />
+        </div>
+        <div class="form-group">
+          <label for="trialWebsite">Website URL</label>
+          <input type="url" id="trialWebsite" required placeholder="https://yourwebsite.com" />
+        </div>
+        <div class="form-group">
+          <label for="trialPlan">Plan</label>
+          <select id="trialPlan">
+            <option value="Starter">Starter — $19/mo</option>
+            <option value="Growth" selected>Growth — $49/mo</option>
+            <option value="Agency">Agency — $129/mo</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          Create My Chatbot Workspace
+        </button>
+      </form>
+
+      <div class="modal-success" id="trialSuccess" hidden>
+        <div class="success-badge">&#10003;</div>
+        <h3>Your workspace is ready!</h3>
+        <p id="trialSuccessMsg"></p>
+        <div class="modal-success-actions">
+          <a href="#studio" class="btn btn-primary" id="goToStudioAfterSignup">
+            Customize Embed Code
+          </a>
+          <button type="button" class="btn btn-outline" id="doneModalBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BeaconBot's Own Embeddable Chatbot Widget -->
+  <script
+    src="widget.js"
+    data-bot-name="BeaconBot Assistant"
+    data-company="BeaconBot"
+    data-accent="#4f46e5"
+    data-position="right"
+    data-persona="sales"
+    data-greeting="Hi there! I'm BeaconBot's live AI assistant. Ask me about pricing, installation, or features!"
+  ></script>
+  <script src="app.js"></script>
+</body>
+</html>
